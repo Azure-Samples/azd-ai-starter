@@ -65,7 +65,8 @@ get_quotas() {
                 
                 available_versions_str=$(printf "; %s" "${available_versions[@]}")
                 available_versions_str=${available_versions_str:1}
-                fetched_quotas_table+=("$location,$model_fullname,$available_versions_str,$(echo "$limit - $current_value" | bc),$limit")
+                remaining_quotas=$(awk -v limit="$limit" -v current="$current_value" 'BEGIN { print limit - current }')
+                fetched_quotas_table+=("$location,$model_fullname,$available_versions_str,$remaining_quotas,$limit")
 
                 # skip the rest of the candidate_models
                 break
@@ -104,8 +105,8 @@ locations=("australiaeast" "eastus" "eastus2" "francecentral" "norwayeast" "swed
 
 # list of candidate models we need
 candidate_models=(
-    "OpenAI.Standard.gpt-35-turbo:*"
-    "OpenAI.Standard.gpt-4:1106-Preview"
+    "OpenAI.Standard.gpt-4o-mini:*"
+    "OpenAI.Standard.text-embedding-3-small:*"
 )
 
 subscription=""
@@ -113,10 +114,12 @@ subscription=""
 while (( "$#" )); do
     case "$1" in
         -m|--models)
-            candidate_models=($2)
+            if [ "$#" -lt 2 ]; then echo "Missing value for $1" >&2; exit 1; fi
+            read -r -a candidate_models <<< "$2"
             shift 2
         ;;
         -s|--subscription)
+            if [ "$#" -lt 2 ]; then echo "Missing value for $1" >&2; exit 1; fi
             subscription="$2"
             shift 2
         ;;
@@ -159,6 +162,6 @@ quotas=$(get_quotas)
 printf "%s\n" "${quotas[@]}" | column -s, -t
 
 # Switch back to the original subscription if we switched
-if [ -n "$switched_subscription" ]; then
+if [ "$switched_subscription" = true ]; then
     az account set --subscription "$original_subscription"
 fi

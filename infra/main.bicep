@@ -11,7 +11,7 @@ param location string
 
 @description('The Azure resource group where new resources will be deployed')
 param resourceGroupName string = ''
-@description('The Open AI resource name. If ommited will be generated')
+@description('The OpenAI resource name. If omitted, it will be generated.')
 param openAiName string = ''
 
 param createRoleForUser bool = true
@@ -43,7 +43,7 @@ module cognitiveServices 'core/ai/cognitiveservices.bicep' = {
   }
 }
 
-module userRoleDataScientist 'core/security/role.bicep' =  if (createRoleForUser) {
+module userRoleDataScientist 'core/security/role.bicep' = if (createRoleForUser && !empty(principalId)) {
   name: 'user-role-data-scientist'
   scope: rg
   params: {
@@ -58,4 +58,4 @@ output AZURE_TENANT_ID string = tenant().tenantId
 output AZURE_RESOURCE_GROUP string = rg.name
 
 output AZURE_OPENAI_NAME string = cognitiveServices.outputs.name
-output AZURE_OPENAI_ENDPOINT string = cognitiveServices.outputs.endpoints['OpenAI Language Model Instance API']
+output AZURE_OPENAI_ENDPOINT string = cognitiveServices.outputs.endpoint

@@ -1,19 +1,19 @@
 # yaml-language-server: $schema=ai.yaml.json
 
 deployments:
-  - name: gpt-35-turbo
+  - name: gpt-4o-mini
     model:
       format: OpenAI
-      name: gpt-35-turbo
-      version: "0613"
+      name: gpt-4o-mini
+      version: "2024-07-18"
     sku:
       name: Standard
       capacity: 20
-  - name: text-embedding-ada-002
+  - name: text-embedding-3-small
     model:
       format: OpenAI
-      name: text-embedding-ada-002
-      version: "2"
+      name: text-embedding-3-small
+      version: "1"
     sku:
       name: "Standard"
       capacity: 20

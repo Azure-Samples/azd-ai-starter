@@ -25,8 +25,14 @@ param(
 )
 
 if ($help) {
-    Get-Help .\listApiVersion.ps1 -Detailed
+    Get-Help .\listApiVersions.ps1 -Detailed
     exit
+}
+
+$azCli = Get-Command az -ErrorAction SilentlyContinue
+if (-not $azCli) {
+    Write-Host "This script requires Azure CLI. Please install it and run 'az login' before running the script again."
+    exit 1
 }
 
 # Fetch API versions 
