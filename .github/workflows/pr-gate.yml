@@ -7,9 +7,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write
   pull-requests: write
-  security-events: write
 
 jobs:
   validation:
@@ -24,11 +22,12 @@ jobs:
     steps:
       - name: Get PR branch URL
         id: get_pr_branch_url
+        env:
+          PR_REPO_URL: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_BRANCH_NAME: ${{ github.event.pull_request.head.ref }}
         run: |
-          PR_REPO_URL="https://github.com/${{ github.event.pull_request.head.repo.full_name }}"
-          PR_BRANCH_NAME=${{ github.event.pull_request.head.ref }}
-          echo "PR_REPO_URL=${PR_REPO_URL}" >> $GITHUB_ENV
-          echo "PR_BRANCH_NAME=${PR_BRANCH_NAME}" >> $GITHUB_ENV
+          echo "PR_REPO_URL=https://github.com/${PR_REPO_URL}" >> "$GITHUB_ENV"
+          echo "PR_BRANCH_NAME=${PR_BRANCH_NAME}" >> "$GITHUB_ENV"
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - id: validation

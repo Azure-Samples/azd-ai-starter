@@ -120,6 +120,10 @@ if ($models) {
     foreach ($model in $modelList) {
         $modelParts = $model -split ':'
         $kindSkuName = $modelParts[0] -split '\.'
+        if ($kindSkuName.Count -ne 3) {
+            Write-Host "Invalid model format '$model'. Use kind.sku.name[:versions]."
+            exit 1
+        }
         $versions = if ($modelParts[1]) { $modelParts[1] -split ',' } else { @("*") }
         $candidate_models += @{
             "name"     = $kindSkuName[2]
@@ -133,14 +137,14 @@ else {
     # Default candidate models
     $candidate_models = @(
         @{
-            "name"     = "gpt-35-turbo"
-            "versions" = @("1106", "0301", "0613")
+            "name"     = "gpt-4o-mini"
+            "versions" = @("2024-07-18")
             "sku"      = "Standard"
             "kind"     = "OpenAI"
         },
         @{
-            "name"     = "gpt-4"
-            "versions" = @("1106-Preview")
+            "name"     = "text-embedding-3-small"
+            "versions" = @("*")
             "sku"      = "Standard"
             "kind"     = "OpenAI"
         }

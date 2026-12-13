@@ -16,10 +16,12 @@ namespace="Microsoft.CognitiveServices"
 while (( "$#" )); do
     case "$1" in
         -r|--resourceType)
+            if [ "$#" -lt 2 ]; then echo "Missing value for $1" >&2; exit 1; fi
             resourceType="$2"
             shift 2
         ;;
         -n|--namespace)
+            if [ "$#" -lt 2 ]; then echo "Missing value for $1" >&2; exit 1; fi
             namespace="$2"
             shift 2
         ;;
@@ -37,6 +39,12 @@ while (( "$#" )); do
         ;;
     esac
 done
+
+# Check Azure CLI
+if ! command -v az &> /dev/null; then
+    echo "This script requires Azure CLI. Please install it and run 'az login' before running the script again." >&2
+    exit 1
+fi
 
 # Fetch API versions
 apiVersions=$(az provider show --namespace ${namespace} --query "resourceTypes[?resourceType=='${resourceType}'].apiVersions[]" -o tsv)

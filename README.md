@@ -27,7 +27,7 @@ description: Creates an Azure AI Service and deploys the specified models.
 (make sure to highlight the use case!)
 Sample application code is included in this project. You can use or modify this app code or you can rip it out and include your own.
 
-[Features](#features) • [Gettting Started](#getting-started) • [Guidance](#guidance)
+[Features](#features) • [Getting Started](#getting-started) • [Guidance](#guidance)
 
 (include a screenshot of your template's endpoint here-- so users know what it should look like when they're done)
 
@@ -112,7 +112,7 @@ A related option is VS Code Dev Containers, which will open the project in your 
 
 ### Prerequisites
 
-(ideally very short, if any)
+(Ideally very short, if any.)
 
 * Install [azd](https://aka.ms/install-azd)
   * Windows: `winget install microsoft.azd`
@@ -126,7 +126,7 @@ A related option is VS Code Dev Containers, which will open the project in your 
 
 ### Installation
 
-(ideally very short)
+(Ideally very short.)
 
 * list of any prerequisites
 * ...
